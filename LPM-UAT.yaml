@@ -1,0 +1,32 @@
+name: LPM-UAT
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps: 
+      - name: repository checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.0.0'
+      
+      - name: Install Angular and Build
+        run: |
+          npm install -g @angular/cli@16.1.6
+          npm install
+          npm run build
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        name: LPM-Frontend
+        path: /dist/LPMApp/*
+
+
